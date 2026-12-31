@@ -63,7 +63,7 @@ The left column shows the dialogue, the middle shows available observations only
 
 ## Use of ResearchKit
 
-The first packages are `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for interview, evidence and uncertainty are optional. This repository keeps its own lockfile and installs published wheels instead of relative paths. Until a package is released, its contract is tested with local test doubles.
+The first packages are `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for interview, evidence and uncertainty are optional. This repository keeps its own lockfile and installs published wheels instead of relative paths. Until a package is released, its contract is tested with local test doubles. The same interface tests then run against the test double and the released implementation.
 
 Shared interfaces are protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from arbitrary user text. A change to a shared package is tested with a mini run in each affected consumer before its release. The [uv workspace](https://docs.astral.sh/uv/concepts/workspaces/) covers the central packages only.
 

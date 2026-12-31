@@ -56,7 +56,7 @@ The following numbers are a calculation example and no project result. Five requ
 
 ## Reference example
 
-The example comes unchanged from the guide. Its assertions passed on 31 December 2026.
+The example comes unchanged from the guide. Copy it to a file `demo.py` and run `python demo.py` with Python 3.12. The assertions check small constructed cases. They passed on 31 December 2026.
 
 ```python
 def visible(events, cutoff):

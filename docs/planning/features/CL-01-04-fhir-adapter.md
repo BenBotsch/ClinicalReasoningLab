@@ -22,6 +22,9 @@ Translate FHIR at the boundary and keep the internal model small.
 
 - Observation, DiagnosticReport, QuestionnaireResponse and Provenance
 - LOINC for suitable measurement codes and UCUM for units
+- ICD-10-GM for documented diagnoses
+- Terminology adapter that records system, version and terms of use of each code
+- Decision whether OMOP becomes a separate output layer
 - Synthea as generator of example data
 
 ## Not in scope
@@ -33,6 +36,7 @@ The limits of the epic apply.
 - [ ] The domain layer imports no FHIR library
 - [ ] A missing unit is preserved as missing
 - [ ] SNOMED CT and UMLS are used only after their terms are checked
+- [ ] A code without system and version is rejected
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -40,10 +44,12 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `roundtrip_observation`
 - `missing_unit_preserved`
+- `code_without_version_rejected`
 
 ## Expected artifacts
 
 - `src/clinicalreasoninglab/adapters/fhir.py`
+- `src/clinicalreasoninglab/adapters/terminology/`
 
 ## Depends on
 
@@ -56,3 +62,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Terminology adapter, ICD-10-GM and the decision on OMOP added from the repository guide.

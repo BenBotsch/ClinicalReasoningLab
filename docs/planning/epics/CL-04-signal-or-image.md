@@ -33,6 +33,7 @@ No restricted data, derivatives or prompts in the public repository or in extern
 | [CL-04-01](../features/CL-04-01-ecg-track.md) | ECG track with PTB-XL | [CL-03-04](../features/CL-03-04-mutation-suite.md) |
 | [CL-04-02](../features/CL-04-02-image-track.md) | Small image tests with MedMNIST | [CL-03-04](../features/CL-03-04-mutation-suite.md) |
 | [CL-04-03](../features/CL-04-03-restricted-research-track.md) | Separate track for restricted sources | [CL-04-01](../features/CL-04-01-ecg-track.md) |
+| [CL-04-04](../features/CL-04-04-german-documents.md) | German synthetic documents with GraSCCo | [CL-03-04](../features/CL-03-04-mutation-suite.md) |
 
 ## Source
 

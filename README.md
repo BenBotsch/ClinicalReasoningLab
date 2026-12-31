@@ -42,7 +42,7 @@ All acceptance tests are software tests and no clinical approval. Before any rea
 - [Architecture](docs/architecture/overview.md)
 - [Experiments](docs/research/experiments.md) and [research register](docs/research/register.md)
 - [Data card](DATA_CARD.md)
-- [Backlog](docs/planning/backlog.md) with 4 epics and 20 features
+- [Backlog](docs/planning/backlog.md) with 4 epics and 23 features
 - [Decisions](docs/adr/README.md)
 - [All documents](docs/README.md)
 

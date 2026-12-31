@@ -5,7 +5,7 @@ epic: CL-01
 status: planned
 priority: p1
 owner: unassigned
-depends_on: [CL-01-01, RK-02-06, RK-04-04]
+depends_on: [CL-01-01, CL-01-06, RK-02-06, RK-04-04]
 created_at: 2026-12-31
 updated_at: 2026-12-31
 ---
@@ -46,6 +46,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## Depends on
 
 - [CL-01-01](CL-01-01-clinical-interview-fixtures.md) Constructed clinical interview fixtures
+- [CL-01-06](CL-01-06-package-and-local-cli.md) Installable package and local command line
 - [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md) Command line for validate, run and compare
 - [RK-04-04](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-04-04-answer-simulator.md) Answer simulator for fair comparison
 
@@ -56,3 +57,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: CL-01-06 added as a dependency, because the simulator needs the package.

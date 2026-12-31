@@ -21,6 +21,7 @@ Supply the second real use case that the shared interview module in RK-04 needs.
 ## Scope
 
 - Constructed episodes with observations, missing facts and states
+- Episodes with missing units and with contradictory statements for the stress tests
 - Required information and escalation cases as separate files
 - Patient group as split unit
 
@@ -58,3 +59,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Set to ready, because RK-01-06 is done in ResearchKit.
+- 2026-12-31: Episodes for the stress tests added from the repository guide.

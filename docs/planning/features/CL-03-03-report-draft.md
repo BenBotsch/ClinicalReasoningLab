@@ -33,6 +33,7 @@ The limits of the epic apply.
 - [ ] Each observation sentence has a traceable source
 - [ ] Unsupported statements are marked or removed
 - [ ] A draft cannot be released without review
+- [ ] Each cited guideline states its version and scope
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -40,6 +41,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `every_sentence_has_source`
 - `review_required`
+- `guideline_version_required`
 
 ## Expected artifacts
 
@@ -56,3 +58,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Version and scope of guidelines added from the repository guide.

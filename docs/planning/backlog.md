@@ -11,10 +11,12 @@ Provide virtual patients whose hidden facts are frozen and strictly separated fr
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
 | [CL-01-01](features/CL-01-01-clinical-interview-fixtures.md) | Constructed clinical interview fixtures | ready | p1 | RK-01-06 |
-| [CL-01-02](features/CL-01-02-deterministic-patient.md) | Deterministic patient simulator | planned | p1 | CL-01-01, RK-02-06, RK-04-04 |
+| [CL-01-02](features/CL-01-02-deterministic-patient.md) | Deterministic patient simulator | planned | p1 | CL-01-01, CL-01-06, RK-02-06, RK-04-04 |
 | [CL-01-03](features/CL-01-03-visibility-and-as-of.md) | Visibility rules and as-of date | planned | p1 | CL-01-02 |
 | [CL-01-04](features/CL-01-04-fhir-adapter.md) | FHIR R4 adapter | planned | p1 | CL-01-03 |
 | [CL-01-05](features/CL-01-05-versioned-replay.md) | Replay an encounter with versioned observations | planned | p1 | CL-01-03 |
+| [CL-01-06](features/CL-01-06-package-and-local-cli.md) | Installable package and local command line | planned | p1 | CL-01-01, RK-02-06 |
+| [CL-01-07](features/CL-01-07-ddxplus-adapter.md) | DDXPlus adapter for standardised questions and answers | planned | p1 | CL-01-03 |
 
 ## [CL-02](epics/CL-02-question-policies.md) Question policies and escalation
 
@@ -51,6 +53,7 @@ Add one further modality without inventing findings for cases that lack it.
 | [CL-04-01](features/CL-04-01-ecg-track.md) | ECG track with PTB-XL | planned | p3 | CL-03-04 |
 | [CL-04-02](features/CL-04-02-image-track.md) | Small image tests with MedMNIST | idea | p3 | CL-03-04 |
 | [CL-04-03](features/CL-04-03-restricted-research-track.md) | Separate track for restricted sources | idea | p3 | CL-04-01 |
+| [CL-04-04](features/CL-04-04-german-documents.md) | German synthetic documents with GraSCCo | idea | p3 | CL-03-04 |
 
 ## Dependencies on other repositories
 

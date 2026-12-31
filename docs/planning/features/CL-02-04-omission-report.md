@@ -22,6 +22,7 @@ Publish experiment C1 with its limits.
 
 - Recall of required evidence, critical omission rate, burden and coverage
 - Bootstrap over patients
+- Stress tests with missing units and contradictory statements
 
 ## Not in scope
 
@@ -31,6 +32,7 @@ The limits of the epic apply.
 
 - [ ] Without independent annotation the result is labelled as simulator coverage
 - [ ] Aborts and correct escalations are separate columns
+- [ ] A contradiction stays visible and never replaces the earlier statement silently
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -38,6 +40,8 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `metric_denominators`
 - `patient_bootstrap`
+- `missing_unit_stress`
+- `contradictory_statements`
 
 ## Expected artifacts
 
@@ -55,4 +59,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Stress tests added from the repository guide.
 - 2026-12-31: CL-02-06 added as a dependency, because the guide requires a frozen protocol before the first result.

@@ -22,6 +22,7 @@ Test the image adapter on small data.
 
 - MedMNIST first
 - MONAI, nnU-Net, Swin UNETR, MedSAM and MedSigLIP as later candidates
+- DICOM translated at the boundary if a later source uses it
 
 ## Not in scope
 
@@ -52,3 +53,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: DICOM added from the repository guide.

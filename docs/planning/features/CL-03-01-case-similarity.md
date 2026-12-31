@@ -23,6 +23,7 @@ Compare cases without inventing absent data.
 - Gower, Jaccard, cosine and dynamic time warping per modality
 - Weights normalised over comparable modalities
 - Minimum coverage
+- Contrastive learning with separated patients as a later candidate
 
 ## Not in scope
 
@@ -56,3 +57,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Contrastive learning added as a later candidate from the repository guide.
