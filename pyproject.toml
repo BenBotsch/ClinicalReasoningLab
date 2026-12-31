@@ -9,6 +9,8 @@ requires-python = ">=3.12,<3.14"
 dependencies = [
     "bb-research-bench==0.2.0.dev0",
     "bb-research-contracts==0.2.0.dev0",
+    "bb-research-interview==0.1.0.dev0",
+    "bb-research-testkit==0.1.0.dev0",
 ]
 
 [project.scripts]
@@ -26,7 +28,6 @@ packages = ["src/clinicalreasoninglab", "apps/cli/clinicalreasoninglab_cli"]
 
 [dependency-groups]
 dev = [
-    "bb-research-testkit==0.1.0.dev0",
     "mypy",
     "pytest",
     "ruff",
@@ -34,9 +35,10 @@ dev = [
 
 # One commit for all packages. The entries are removed once the packages are on PyPI (ADR-007).
 [tool.uv.sources]
-bb-research-bench = { git = "https://github.com/BenBotsch/ResearchKit", rev = "03fd9ef3f23b1a433a46b0edb95c9024e8cbba84", subdirectory = "packages/bench" }
-bb-research-contracts = { git = "https://github.com/BenBotsch/ResearchKit", rev = "03fd9ef3f23b1a433a46b0edb95c9024e8cbba84", subdirectory = "packages/contracts" }
-bb-research-testkit = { git = "https://github.com/BenBotsch/ResearchKit", rev = "03fd9ef3f23b1a433a46b0edb95c9024e8cbba84", subdirectory = "packages/testkit" }
+bb-research-bench = { git = "https://github.com/BenBotsch/ResearchKit", rev = "67e3178161a17b3f6c806fefde2c42503b6f4fa4", subdirectory = "packages/bench" }
+bb-research-contracts = { git = "https://github.com/BenBotsch/ResearchKit", rev = "67e3178161a17b3f6c806fefde2c42503b6f4fa4", subdirectory = "packages/contracts" }
+bb-research-interview = { git = "https://github.com/BenBotsch/ResearchKit", rev = "67e3178161a17b3f6c806fefde2c42503b6f4fa4", subdirectory = "packages/interview" }
+bb-research-testkit = { git = "https://github.com/BenBotsch/ResearchKit", rev = "67e3178161a17b3f6c806fefde2c42503b6f4fa4", subdirectory = "packages/testkit" }
 
 [tool.ruff]
 line-length = 100

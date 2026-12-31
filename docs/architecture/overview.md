@@ -59,15 +59,17 @@ The [coverage table](../planning/guide-coverage.md) lists where this layout diff
 
 ## Current state
 
-The package contains the start of a visit, three ports, the use cases `run_case` and `compare`, and the command line. [ADR-008](../adr/ADR-008-package-layout.md) names the permitted imports of each layer, and `tests/unit/test_import_boundary.py` checks them.
+The package contains the start of a visit, five ports, the use cases `run_case`, `compare` and `ask_patient`, and the command line. [ADR-008](../adr/ADR-008-package-layout.md) names the permitted imports of each layer, and `tests/unit/test_import_boundary.py` checks them.
 
 | Port | Implementation | Contract tests |
 |---|---|---|
 | `EpisodeSource` | JSON files | `tests/contracts/test_episode_source.py` |
 | `CaseRunner` | Runner of ResearchKit | `tests/contracts/test_case_runner.py` |
 | `RunComparer` | Comparison of ResearchKit | `tests/contracts/test_run_comparer.py` |
+| `PatientPort` | Hidden facts of ResearchKit | `tests/contracts/test_patient.py` |
+| `Paraphraser` | None yet | Test double in `tests/unit/test_wording.py` |
 
-`run_case` gives a strategy only the reason, the language and the as-of date. The only strategy asks no question. The simulator, the as-of filter, the escalation rules and the question policies follow with their own features.
+`run_case` gives a strategy only the reason, the language and the as-of date. The only strategy asks no question. `ask_patient` answers a single question from the facts that were known at the as-of date ([ADR-009](../adr/ADR-009-simulated-patient.md)). The separation of the stores, the escalation rules and the question policies follow with their own features.
 
 ## Interface
 
@@ -75,7 +77,7 @@ The left column shows the dialogue, the middle shows available observations only
 
 ## Use of ResearchKit
 
-The first packages are `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for interview, evidence and uncertainty are optional. This repository keeps its own lockfile and installs published wheels instead of relative paths. Until the wheels are published, they are built from one commit ([ADR-007](../adr/ADR-007-researchkit-commit.md)). Until a package is released, its contract is tested with local test doubles. The same interface tests then run against the test double and the released implementation.
+The packages in use are `bb-research-contracts`, `bb-research-bench`, `bb-research-interview` and `bb-research-testkit`. The packages for evidence and uncertainty are optional. This repository keeps its own lockfile and installs published wheels instead of relative paths. Until the wheels are published, they are built from one commit ([ADR-007](../adr/ADR-007-researchkit-commit.md)). Until a package is released, its contract is tested with local test doubles. The same interface tests then run against the test double and the released implementation.
 
 Shared interfaces are protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from arbitrary user text. A change to a shared package is tested with a mini run in each affected consumer before its release. The [uv workspace](https://docs.astral.sh/uv/concepts/workspaces/) covers the central packages only.
 

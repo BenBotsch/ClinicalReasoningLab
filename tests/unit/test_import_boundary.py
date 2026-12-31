@@ -58,7 +58,7 @@ def test_outer_layers_do_not_import_upwards(layer: str) -> None:
 
 def test_only_bootstrap_knows_the_adapters() -> None:
     folders = [PACKAGE / "domain", PACKAGE / "ports", PACKAGE / "application", CLI]
-    adapters = (f"{LAB}.adapters", "bb_bench", "bb_contracts")
+    adapters = (f"{LAB}.adapters", "bb_bench", "bb_contracts", "bb_interview", "bb_testkit")
     wrong = [item for folder in folders for item in imports_of(folder) if below(item[1], adapters)]
     assert wrong == []
 

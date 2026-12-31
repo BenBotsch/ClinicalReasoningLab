@@ -39,5 +39,5 @@ jobs:
       - run: uv run --frozen python scripts/validate_planning.py
       - run: uv run --frozen python scripts/validate_fixtures.py
       # The packages of ResearchKit come from a Git commit and have no entry in the vulnerability database.
-      - run: uv export --frozen --all-groups --no-emit-project --no-emit-package bb-research-bench --no-emit-package bb-research-contracts --no-emit-package bb-research-testkit -o requirements.txt
+      - run: uv export --frozen --all-groups --no-emit-project --no-emit-package bb-research-bench --no-emit-package bb-research-contracts --no-emit-package bb-research-interview --no-emit-package bb-research-testkit -o requirements.txt
       - run: uvx pip-audit -r requirements.txt --disable-pip

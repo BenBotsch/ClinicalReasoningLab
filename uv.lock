@@ -49,7 +49,7 @@ wheels = [
 [[package]]
 name = "bb-research-bench"
 version = "0.2.0.dev0"
-source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fbench&rev=03fd9ef3f23b1a433a46b0edb95c9024e8cbba84#03fd9ef3f23b1a433a46b0edb95c9024e8cbba84" }
+source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fbench&rev=67e3178161a17b3f6c806fefde2c42503b6f4fa4#67e3178161a17b3f6c806fefde2c42503b6f4fa4" }
 dependencies = [
     { name = "bb-research-contracts" },
 ]
@@ -57,15 +57,24 @@ dependencies = [
 [[package]]
 name = "bb-research-contracts"
 version = "0.2.0.dev0"
-source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fcontracts&rev=03fd9ef3f23b1a433a46b0edb95c9024e8cbba84#03fd9ef3f23b1a433a46b0edb95c9024e8cbba84" }
+source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fcontracts&rev=67e3178161a17b3f6c806fefde2c42503b6f4fa4#67e3178161a17b3f6c806fefde2c42503b6f4fa4" }
+
+[[package]]
+name = "bb-research-interview"
+version = "0.1.0.dev0"
+source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Finterview&rev=67e3178161a17b3f6c806fefde2c42503b6f4fa4#67e3178161a17b3f6c806fefde2c42503b6f4fa4" }
+dependencies = [
+    { name = "bb-research-contracts" },
+]
 
 [[package]]
 name = "bb-research-testkit"
 version = "0.1.0.dev0"
-source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Ftestkit&rev=03fd9ef3f23b1a433a46b0edb95c9024e8cbba84#03fd9ef3f23b1a433a46b0edb95c9024e8cbba84" }
+source = { git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Ftestkit&rev=67e3178161a17b3f6c806fefde2c42503b6f4fa4#67e3178161a17b3f6c806fefde2c42503b6f4fa4" }
 dependencies = [
     { name = "bb-research-bench" },
     { name = "bb-research-contracts" },
+    { name = "bb-research-interview" },
 ]
 
 [[package]]
@@ -75,11 +84,12 @@ source = { editable = "." }
 dependencies = [
     { name = "bb-research-bench" },
     { name = "bb-research-contracts" },
+    { name = "bb-research-interview" },
+    { name = "bb-research-testkit" },
 ]
 
 [package.dev-dependencies]
 dev = [
-    { name = "bb-research-testkit" },
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },
@@ -87,13 +97,14 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bb-research-bench", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fbench&rev=03fd9ef3f23b1a433a46b0edb95c9024e8cbba84" },
-    { name = "bb-research-contracts", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fcontracts&rev=03fd9ef3f23b1a433a46b0edb95c9024e8cbba84" },
+    { name = "bb-research-bench", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fbench&rev=67e3178161a17b3f6c806fefde2c42503b6f4fa4" },
+    { name = "bb-research-contracts", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Fcontracts&rev=67e3178161a17b3f6c806fefde2c42503b6f4fa4" },
+    { name = "bb-research-interview", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Finterview&rev=67e3178161a17b3f6c806fefde2c42503b6f4fa4" },
+    { name = "bb-research-testkit", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Ftestkit&rev=67e3178161a17b3f6c806fefde2c42503b6f4fa4" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "bb-research-testkit", git = "https://github.com/BenBotsch/ResearchKit?subdirectory=packages%2Ftestkit&rev=03fd9ef3f23b1a433a46b0edb95c9024e8cbba84" },
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },

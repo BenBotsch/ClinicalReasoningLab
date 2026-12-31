@@ -11,7 +11,7 @@ Provide virtual patients whose hidden facts are frozen and strictly separated fr
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
 | [CL-01-01](features/CL-01-01-clinical-interview-fixtures.md) | Constructed clinical interview fixtures | done | p1 | RK-01-06 |
-| [CL-01-02](features/CL-01-02-deterministic-patient.md) | Deterministic patient simulator | planned | p1 | CL-01-01, CL-01-06, RK-02-06, RK-04-04 |
+| [CL-01-02](features/CL-01-02-deterministic-patient.md) | Deterministic patient simulator | review | p1 | CL-01-01, CL-01-06, RK-02-06, RK-04-04 |
 | [CL-01-03](features/CL-01-03-visibility-and-as-of.md) | Visibility rules and as-of date | planned | p1 | CL-01-02 |
 | [CL-01-04](features/CL-01-04-fhir-adapter.md) | FHIR R4 adapter | planned | p1 | CL-01-03 |
 | [CL-01-05](features/CL-01-05-versioned-replay.md) | Replay an encounter with versioned observations | planned | p1 | CL-01-03 |

@@ -4,7 +4,7 @@
 
 ClinicalReasoningLab examines which follow-up question avoids the most omissions. A virtual patient knows more than the first description reveals. Different interview strategies question the same hidden profile, and an independent scorer compares the results.
 
-> **Status.** This repository contains the plan, constructed episodes with separate labels and a package that runs one episode without asking a question. There is no simulator and no question policy yet, and nothing has been measured. The project is no medical device, gives no medical advice and contains no real patient data.
+> **Status.** This repository contains the plan, constructed episodes with separate labels and a package with a simulated patient that answers single questions. There is no question policy yet, and nothing has been measured. The project is no medical device, gives no medical advice and contains no real patient data.
 
 ## First demo
 
@@ -45,6 +45,21 @@ uv run --frozen --no-dev clinicalreasoninglab run-case intake-01
 ```
 
 The command prints a JSON record with the reason for the visit and empty lists of questions and observations. It is the control that later question policies have to improve on. No escalation rule is evaluated yet. `clinicalreasoninglab compare A B` compares two scored runs of ResearchKit from the folder `runs/`. This repository contains no such run yet.
+
+## Ask the simulated patient
+
+```python
+from pathlib import Path
+
+from clinicalreasoninglab.bootstrap.local import build_ask_patient
+
+ask = build_ask_patient(Path("data/synthetic_examples/intake"))
+print(ask("intake-09", "fever").text)  # Fieber: nein.
+print(ask("intake-09", "symptom_duration").text)
+# Dauer der Beschwerden: 3 Tage. Dauer der Beschwerden: 10 Tage.
+```
+
+The same question always gets the same answer. The second one shows a contradiction between the patient and a form. No language model is connected. [ADR-009](docs/adr/ADR-009-simulated-patient.md) describes the check of a paraphrase and its limits.
 
 ## Limits
 
