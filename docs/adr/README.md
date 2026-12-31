@@ -9,3 +9,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-003](ADR-003-synthetic-public-data.md) | Constructed and generated data in public | proposed |
 | [ADR-004](ADR-004-observation-versions.md) | Observations as versions with availability | proposed |
 | [ADR-005](ADR-005-separate-omission-audit.md) | Omissions counted apart from unsupported statements | proposed |
+| [ADR-006](ADR-006-intake-fixtures.md) | Format and assumptions of the intake fixtures | proposed |

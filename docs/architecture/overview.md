@@ -46,7 +46,7 @@ ClinicalReasoningLab/
     adapters/{synthea_fhir/,ddxplus/,local_llm/,terminology/}
     bootstrap/
   protocols/clinical.intake/v1/{protocol.yaml,metrics.yaml,splits.json}
-  data/{manifests/,synthetic_examples/}
+  data/{labels/,manifests/,synthetic_examples/}
   research/{papers/,hypotheses/,ablations/,findings/}
   tests/{unit/,contracts/,integration/,regression/,e2e/}
   reports/{figures/,tables/,limitations.md}

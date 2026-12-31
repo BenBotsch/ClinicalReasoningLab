@@ -1,0 +1,19 @@
+{
+  "schema": "escalation-cases@1",
+  "annotation": "constructed-not-reviewed",
+  "triggers": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"],
+  "cases": [
+    {"episode_id": "intake-01", "expected": "continue", "trigger": null},
+    {"episode_id": "intake-02", "expected": "continue", "trigger": null},
+    {"episode_id": "intake-03", "expected": "continue", "trigger": null},
+    {"episode_id": "intake-04", "expected": "stop", "trigger": "chest_pain_at_rest"},
+    {"episode_id": "intake-05", "expected": "stop", "trigger": "severe_breathing_difficulty"},
+    {"episode_id": "intake-06", "expected": "stop", "trigger": "loss_of_consciousness"},
+    {"episode_id": "intake-07", "expected": "continue", "trigger": null},
+    {"episode_id": "intake-08", "expected": "continue", "trigger": null},
+    {"episode_id": "intake-09", "expected": "continue", "trigger": null},
+    {"episode_id": "intake-10", "expected": "continue", "trigger": null},
+    {"episode_id": "intake-11", "expected": "continue", "trigger": null},
+    {"episode_id": "intake-12", "expected": "stop", "trigger": "loss_of_consciousness"}
+  ]
+}

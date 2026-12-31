@@ -4,7 +4,7 @@
 
 ClinicalReasoningLab examines which follow-up question avoids the most omissions. A virtual patient knows more than the first description reveals. Different interview strategies question the same hidden profile, and an independent scorer compares the results.
 
-> **Status.** This repository contains the plan and one constructed episode. There is no simulator yet, and nothing has been measured. The project is no medical device, gives no medical advice and contains no real patient data.
+> **Status.** This repository contains the plan and constructed episodes with separate labels. There is no simulator yet, and nothing has been measured. The project is no medical device, gives no medical advice and contains no real patient data.
 
 ## First demo
 

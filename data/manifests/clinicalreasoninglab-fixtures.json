@@ -1,0 +1,13 @@
+{
+  "id": "clinicalreasoninglab-fixtures",
+  "revision": "1",
+  "sha256": "ff5e6b270f5409d49aa99ae5abdde81d1529527fae53e892e4cc76af0541fdf9",
+  "source_uri": "https://github.com/BenBotsch/ClinicalReasoningLab",
+  "license_ref": "MIT",
+  "allowed_uses": [
+    "development"
+  ],
+  "sensitivity": "public",
+  "group_key": "patient_group",
+  "schema_rev": "clinical-episode@1"
+}

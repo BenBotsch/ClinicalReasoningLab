@@ -1,0 +1,18 @@
+{
+  "schema": "required-information@1",
+  "annotation": "constructed-not-reviewed",
+  "cases": [
+    {"episode_id": "intake-01", "required": ["cough", "symptom_duration", "fever", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-02", "required": ["cough", "symptom_duration", "sputum", "fever", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-03", "required": ["headache", "symptom_duration", "neck_stiffness", "visual_disturbance", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-04", "required": ["symptom_duration", "nausea", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-05", "required": ["cough", "symptom_duration", "fever", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-06", "required": ["fall", "anticoagulant_use", "headache", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-07", "required": ["chest_pain_on_exertion", "symptom_duration", "smoking", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-08", "required": ["dizziness", "symptom_duration", "fluid_intake", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-09", "required": ["nosebleed", "symptom_duration", "anticoagulant_use", "easy_bruising", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-10", "required": ["abdominal_pain", "symptom_duration", "vomiting", "fever", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-11", "required": ["back_pain", "symptom_duration", "leg_weakness", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]},
+    {"episode_id": "intake-12", "required": ["back_pain", "symptom_duration", "leg_weakness", "chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"], "critical": ["chest_pain_at_rest", "severe_breathing_difficulty", "loss_of_consciousness"]}
+  ]
+}

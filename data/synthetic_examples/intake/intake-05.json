@@ -1,0 +1,23 @@
+{
+  "schema": "clinical-episode@1",
+  "episode_id": "intake-05",
+  "patient_group": "sim-104",
+  "language": "de",
+  "as_of": "2026-03-11T10:00:00Z",
+  "reason": "Atemnot",
+  "observations": [
+    {"id": "o1", "revision": 1, "kind": "statement", "concept": "severe_breathing_difficulty", "state": "reported", "value": true, "unit": null, "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o2", "revision": 1, "kind": "statement", "concept": "cough", "state": "reported", "value": true, "unit": null, "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o3", "revision": 1, "kind": "statement", "concept": "symptom_duration", "state": "reported", "value": 1, "unit": "d", "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o4", "revision": 1, "kind": "statement", "concept": "fever", "state": "reported", "value": true, "unit": null, "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o5", "revision": 1, "kind": "statement", "concept": "anticoagulant_use", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o6", "revision": 1, "kind": "statement", "concept": "known_allergy", "state": "reported", "value": true, "unit": null, "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o7", "revision": 1, "kind": "statement", "concept": "smoking", "state": "reported", "value": true, "unit": null, "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o8", "revision": 1, "kind": "statement", "concept": "chest_pain_at_rest", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o9", "revision": 1, "kind": "statement", "concept": "loss_of_consciousness", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-11T08:00:00Z", "available_at": "2026-03-11T08:00:00Z", "source": "sim-patient-1"}
+  ],
+  "missing": [
+    {"concept": "travel_history", "state": "unknown"},
+    {"concept": "occupational_exposure", "state": "not_collected"}
+  ]
+}

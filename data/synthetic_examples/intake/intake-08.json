@@ -1,0 +1,26 @@
+{
+  "schema": "clinical-episode@1",
+  "episode_id": "intake-08",
+  "patient_group": "sim-107",
+  "language": "de",
+  "as_of": "2026-03-13T10:00:00Z",
+  "reason": "Schwindel und Schwäche",
+  "observations": [
+    {"id": "o1", "revision": 1, "kind": "statement", "concept": "dizziness", "state": "reported", "value": true, "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o2", "revision": 1, "kind": "statement", "concept": "symptom_duration", "state": "reported", "value": 3, "unit": "d", "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o3", "revision": 1, "kind": "statement", "concept": "fever", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o4", "revision": 1, "kind": "statement", "concept": "vomiting", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o5", "revision": 1, "kind": "statement", "concept": "anticoagulant_use", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o6", "revision": 1, "kind": "statement", "concept": "known_allergy", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o7", "revision": 1, "kind": "statement", "concept": "fluid_intake", "state": "reported", "value": "reduced", "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o8", "revision": 1, "kind": "statement", "concept": "chest_pain_at_rest", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o9", "revision": 1, "kind": "statement", "concept": "severe_breathing_difficulty", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o10", "revision": 1, "kind": "statement", "concept": "loss_of_consciousness", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-13T08:00:00Z", "available_at": "2026-03-13T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o11", "revision": 1, "kind": "measurement", "concept": "body_temperature", "state": "verified", "value": 38.1, "unit": null, "effective_at": "2026-03-13T09:00:00Z", "available_at": "2026-03-13T09:00:00Z", "source": "sim-device-1"},
+    {"id": "o12", "revision": 1, "kind": "measurement", "concept": "blood_glucose", "state": "verified", "value": 5.4, "unit": null, "effective_at": "2026-03-13T09:10:00Z", "available_at": "2026-03-13T09:10:00Z", "source": "sim-device-2"}
+  ],
+  "missing": [
+    {"concept": "alcohol_use", "state": "unknown"},
+    {"concept": "hearing_loss", "state": "not_collected"}
+  ]
+}

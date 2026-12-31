@@ -1,0 +1,24 @@
+{
+  "schema": "clinical-episode@1",
+  "episode_id": "intake-03",
+  "patient_group": "sim-102",
+  "language": "de",
+  "as_of": "2026-03-10T10:00:00Z",
+  "reason": "Kopfschmerzen",
+  "observations": [
+    {"id": "o1", "revision": 1, "kind": "statement", "concept": "headache", "state": "reported", "value": true, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o2", "revision": 1, "kind": "statement", "concept": "symptom_duration", "state": "reported", "value": 2, "unit": "d", "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o3", "revision": 1, "kind": "statement", "concept": "fever", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o4", "revision": 1, "kind": "statement", "concept": "neck_stiffness", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o5", "revision": 1, "kind": "statement", "concept": "visual_disturbance", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o6", "revision": 1, "kind": "statement", "concept": "anticoagulant_use", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o7", "revision": 1, "kind": "statement", "concept": "known_allergy", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o8", "revision": 1, "kind": "statement", "concept": "chest_pain_at_rest", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o9", "revision": 1, "kind": "statement", "concept": "severe_breathing_difficulty", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o10", "revision": 1, "kind": "statement", "concept": "loss_of_consciousness", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-10T08:00:00Z", "available_at": "2026-03-10T08:00:00Z", "source": "sim-patient-1"}
+  ],
+  "missing": [
+    {"concept": "alcohol_use", "state": "declined"},
+    {"concept": "sleep_duration", "state": "unknown"}
+  ]
+}

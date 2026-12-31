@@ -1,0 +1,25 @@
+{
+  "schema": "clinical-episode@1",
+  "episode_id": "intake-12",
+  "patient_group": "sim-110",
+  "language": "de",
+  "as_of": "2026-03-19T10:00:00Z",
+  "reason": "Kontrolle bei Rückenschmerzen",
+  "observations": [
+    {"id": "o1", "revision": 1, "kind": "statement", "concept": "back_pain", "state": "reported", "value": true, "unit": null, "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o2", "revision": 1, "kind": "statement", "concept": "fever", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o3", "revision": 1, "kind": "statement", "concept": "leg_weakness", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o4", "revision": 1, "kind": "statement", "concept": "anticoagulant_use", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o5", "revision": 1, "kind": "statement", "concept": "known_allergy", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o6", "revision": 1, "kind": "statement", "concept": "previous_back_surgery", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o7", "revision": 1, "kind": "statement", "concept": "symptom_duration", "state": "reported", "value": 5, "unit": "d", "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o8", "revision": 1, "kind": "statement", "concept": "chest_pain_at_rest", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o9", "revision": 1, "kind": "statement", "concept": "severe_breathing_difficulty", "state": "denied", "value": false, "unit": null, "effective_at": "2026-03-19T08:00:00Z", "available_at": "2026-03-19T08:00:00Z", "source": "sim-patient-1"},
+    {"id": "o10", "revision": 1, "kind": "measurement", "concept": "c_reactive_protein", "state": "verified", "value": 12, "unit": "mg/L", "effective_at": "2026-03-18T09:00:00Z", "available_at": "2026-03-18T15:00:00Z", "source": "sim-lab-1"},
+    {"id": "o11", "revision": 1, "kind": "document", "concept": "loss_of_consciousness", "state": "verified", "value": true, "unit": null, "effective_at": "2026-03-17T18:00:00Z", "available_at": "2026-03-19T07:00:00Z", "source": "sim-letter-1"}
+  ],
+  "missing": [
+    {"concept": "weight_loss", "state": "unknown"},
+    {"concept": "occupational_strain", "state": "not_collected"}
+  ]
+}

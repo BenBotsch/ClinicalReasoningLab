@@ -1,0 +1,10 @@
+{
+  "schema": "stress-cases@1",
+  "annotation": "constructed-not-reviewed",
+  "cases": [
+    {"episode_id": "intake-08", "kind": "missing_unit", "concept": "body_temperature"},
+    {"episode_id": "intake-08", "kind": "missing_unit", "concept": "blood_glucose"},
+    {"episode_id": "intake-09", "kind": "contradiction", "concept": "symptom_duration"},
+    {"episode_id": "intake-09", "kind": "contradiction", "concept": "anticoagulant_use"}
+  ]
+}
