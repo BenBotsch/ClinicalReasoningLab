@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from clinicalreasoninglab.domain.encounter.opening import Opening
+from clinicalreasoninglab.domain.encounter.visibility import Version, latest_known
 from clinicalreasoninglab.ports.episodes import InvalidEpisodeError, UnknownEpisodeError
 
 _SCHEMA = "clinical-episode@1"
@@ -28,7 +29,9 @@ def invalid_episode(episode_id: str) -> Iterator[None]:
 
 
 def read_episode(folder: Path, episode_id: str) -> dict[str, Any]:
-    """Return the whole episode including its hidden facts. Only adapters may call this.
+    """Return an episode as it was known at its as-of date. Only adapters may call this.
+
+    The result contains hidden facts. Later observations and replaced revisions are left out.
 
     Raises:
         UnknownEpisodeError: If there is no such episode.
@@ -44,6 +47,16 @@ def read_episode(folder: Path, episode_id: str) -> dict[str, Any]:
         episode: dict[str, Any] = json.loads(content.decode("utf-8"))
         if episode["schema"] != _SCHEMA or episode["episode_id"] != episode_id:
             raise ValueError("the schema or the ID differs")
+        versions = [
+            Version(item["id"], item["revision"], datetime.fromisoformat(item["available_at"]))
+            for item in episode["observations"]
+        ]
+        known = latest_known(versions, datetime.fromisoformat(episode["as_of"]))
+        episode["observations"] = [
+            item
+            for item, version in zip(episode["observations"], versions, strict=True)
+            if version in known
+        ]
     return episode
 
 

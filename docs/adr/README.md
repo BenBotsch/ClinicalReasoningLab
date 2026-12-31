@@ -13,3 +13,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-007](ADR-007-researchkit-commit.md) | ResearchKit from a pinned commit | accepted |
 | [ADR-008](ADR-008-package-layout.md) | Layers and module paths of the package | accepted |
 | [ADR-009](ADR-009-simulated-patient.md) | Simulated patient and wording of its answers | accepted |
+| [ADR-010](ADR-010-strategy-process.md) | Own process for a strategy and one place for the as-of date | proposed |

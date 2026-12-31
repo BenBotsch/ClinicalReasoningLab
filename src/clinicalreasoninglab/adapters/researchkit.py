@@ -1,16 +1,14 @@
 """Ports on top of the runner and the comparison of ResearchKit."""
 
 import json
-from collections.abc import Callable
 from datetime import UTC
 from pathlib import Path
 
-from bb_bench import Case, ComparisonBlockedError, FailureReason, Strategy, compare
-from bb_bench.isolation import network_blocked, random_state_restored
-from bb_bench.strategy import predict_case, prepare
+from bb_bench import Case, ComparisonBlockedError, compare
 from bb_bench.workflow import StoredRun, find_run
 from bb_contracts import Reference, RunId
 
+from clinicalreasoninglab.adapters.strategy_process import run_isolated
 from clinicalreasoninglab.domain.encounter.opening import Opening
 from clinicalreasoninglab.ports.case_runner import CaseResult, CaseStatus
 from clinicalreasoninglab.ports.run_comparer import (
@@ -19,17 +17,18 @@ from clinicalreasoninglab.ports.run_comparer import (
     UnknownRunError,
 )
 
-_RUN = RunId("run-case")
-
 
 class ResearchKitCaseRunner:
-    """Runs a strategy like the benchmark does, but for one case and without storing a run."""
+    """Runs a strategy like the benchmark does, but for one case and without storing a run.
 
-    def __init__(self, create: Callable[[], Strategy]) -> None:
-        self._create = create
+    The strategy is named by its entry point, because it is created in its own process.
+    """
+
+    def __init__(self, entrypoint: str) -> None:
+        self._entrypoint = entrypoint
 
     def run(self, opening: Opening, *, seed: int) -> CaseResult:
-        """Run the strategy with a blocked network. Its errors lead to a failed result."""
+        """Run the strategy without network and files. Its errors lead to a failed result."""
         case = Case.from_record(
             {
                 "id": opening.episode_id,
@@ -42,11 +41,7 @@ class ResearchKitCaseRunner:
             group_field="group",
             inputs=("language", "as_of", "reason"),
         )
-        with random_state_restored(), network_blocked():
-            strategy = prepare(_RUN, self._create, (), seed)
-            if isinstance(strategy, FailureReason):
-                return CaseResult(CaseStatus.FAILED, reason_code=strategy.value)
-            result = predict_case(_RUN, strategy, case, seed)
+        result = run_isolated(self._entrypoint, case, seed=seed)
         output = None if result.value_json is None else json.loads(result.value_json)
         return CaseResult(CaseStatus(result.status.value), output, result.reason_code)
 

@@ -1,6 +1,6 @@
 # Observation versions and report audit
 
-This document describes which information was available at the time of an interview and how a report is checked in both directions. Nothing in it is implemented yet. The work belongs to [CL-01-05](../planning/features/CL-01-05-versioned-replay.md) and [CL-03-05](../planning/features/CL-03-05-two-way-report-audit.md).
+This document describes which information was available at the time of an interview and how a report is checked in both directions. The filter by availability exists in `domain/encounter/visibility.py`. The rest is not implemented yet and belongs to [CL-01-05](../planning/features/CL-01-05-versioned-replay.md) and [CL-03-05](../planning/features/CL-03-05-two-way-report-audit.md).
 
 ## Which information was available
 

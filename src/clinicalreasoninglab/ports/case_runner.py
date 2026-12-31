@@ -34,5 +34,8 @@ class CaseRunner(Protocol):
     """Runner with a fixed strategy."""
 
     def run(self, opening: Opening, *, seed: int) -> CaseResult:
-        """Run the strategy without network access. Its errors lead to a failed result."""
+        """Run the strategy without access to the network or to stored data.
+
+        Its errors lead to a failed result.
+        """
         ...

@@ -59,7 +59,7 @@ The [coverage table](../planning/guide-coverage.md) lists where this layout diff
 
 ## Current state
 
-The package contains the start of a visit, five ports, the use cases `run_case`, `compare` and `ask_patient`, and the command line. [ADR-008](../adr/ADR-008-package-layout.md) names the permitted imports of each layer, and `tests/unit/test_import_boundary.py` checks them.
+The package contains the start of a visit, six ports, the use cases `run_case`, `compare` and `ask_patient`, and the command line. [ADR-008](../adr/ADR-008-package-layout.md) names the permitted imports of each layer, and `tests/unit/test_import_boundary.py` checks them.
 
 | Port | Implementation | Contract tests |
 |---|---|---|
@@ -67,9 +67,10 @@ The package contains the start of a visit, five ports, the use cases `run_case`,
 | `CaseRunner` | Runner of ResearchKit | `tests/contracts/test_case_runner.py` |
 | `RunComparer` | Comparison of ResearchKit | `tests/contracts/test_run_comparer.py` |
 | `PatientPort` | Hidden facts of ResearchKit | `tests/contracts/test_patient.py` |
+| `ReferenceSource` | JSON files, for the scorer only | `tests/contracts/test_reference_store.py` |
 | `Paraphraser` | None yet | Test double in `tests/unit/test_wording.py` |
 
-`run_case` gives a strategy only the reason, the language and the as-of date. The only strategy asks no question. `ask_patient` answers a single question from the facts that were known at the as-of date ([ADR-009](../adr/ADR-009-simulated-patient.md)). The separation of the stores, the escalation rules and the question policies follow with their own features.
+`run_case` gives a strategy only the reason, the language and the as-of date, and runs it in its own process ([ADR-010](../adr/ADR-010-strategy-process.md)). The only strategy asks no question. `ask_patient` answers a single question from the facts that were known at the as-of date ([ADR-009](../adr/ADR-009-simulated-patient.md)). The escalation rules and the question policies follow with their own features.
 
 ## Interface
 
@@ -89,13 +90,26 @@ ResearchKit maintains the rules for [design patterns](https://github.com/BenBots
 
 ## Visibility
 
-| Data area | Visible to | Check |
-|---|---|---|
-| Patient simulator | Answer service only | Facts are frozen, the same question gets a consistent answer |
-| Current visit | Interview and report | Only observations known by the as-of date |
-| Reference diagnosis and required list | Scorer only | Storage separated from the model process |
-| Comparable cases | Released training cohort only | Not the same patient, no later information |
-| Report draft | Review view | Each sentence leads to an observation, a source or an explicit hypothesis |
+| Data area | Visible to | Check | State |
+|---|---|---|---|
+| Patient simulator | Answer service only | Facts are frozen, the same question gets a consistent answer | Enforced by `SimulatedPatient` and the process of the strategy |
+| Current visit | Interview and report | Only observations known by the as-of date | Enforced by `read_episode` for every adapter. The report does not exist yet |
+| Reference diagnosis and required list | Scorer only | Storage separated from the model process | Enforced by `ReferenceFiles` and the process of the strategy |
+| Comparable cases | Released training cohort only | Not the same patient, no later information | Rule only, no such data exists yet |
+| Report draft | Review view | Each sentence leads to an observation, a source or an explicit hypothesis | Rule only, no report exists yet |
+
+```mermaid
+flowchart LR
+    EP["Episodes"] --> RE["read_episode, filter by as-of date"]
+    RE --> OP["Start of the visit"]
+    RE --> PA["Simulated patient"]
+    OP --> ST["Process of the strategy"]
+    ST --> PR["Prediction"]
+    LA["Reference store"] --> SC["Process of the scorer"]
+    PR --> SC
+```
+
+The strategy process refuses every file outside the installed code, starts no program and has no network. This stops mistakes and ordinary attempts. Native code and a user with the same rights can still reach the files, so hostile code needs a separate account or a container. The scorer itself follows with CL-02, and `research run` does not use this guard yet. [ADR-010](../adr/ADR-010-strategy-process.md) lists all limits.
 
 ## Report
 

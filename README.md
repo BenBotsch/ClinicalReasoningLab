@@ -44,7 +44,7 @@ uv sync --frozen --no-dev
 uv run --frozen --no-dev clinicalreasoninglab run-case intake-01
 ```
 
-The command prints a JSON record with the reason for the visit and empty lists of questions and observations. It is the control that later question policies have to improve on. No escalation rule is evaluated yet. `clinicalreasoninglab compare A B` compares two scored runs of ResearchKit from the folder `runs/`. This repository contains no such run yet.
+The command prints a JSON record with the reason for the visit and empty lists of questions and observations. It is the control that later question policies have to improve on. No escalation rule is evaluated yet. The strategy runs in its own process and cannot open the episodes or the labels through Python. [ADR-010](docs/adr/ADR-010-strategy-process.md) names the limits. `clinicalreasoninglab compare A B` compares two scored runs of ResearchKit from the folder `runs/`. This repository contains no such run yet.
 
 ## Ask the simulated patient
 

@@ -2,7 +2,6 @@
 
 import json
 import re
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -43,14 +42,6 @@ class SimulatedPatient:
 
 
 def _hidden_facts(episode: dict[str, Any]) -> HiddenFacts:
-    as_of = datetime.fromisoformat(episode["as_of"])
-    latest: dict[str, dict[str, Any]] = {}
-    for item in episode["observations"]:
-        known = latest.get(item["id"])
-        if datetime.fromisoformat(item["available_at"]) <= as_of and (
-            known is None or item["revision"] > known["revision"]
-        ):
-            latest[item["id"]] = item
     observed = [
         Fact.of(
             item["concept"],
@@ -58,7 +49,7 @@ def _hidden_facts(episode: dict[str, Any]) -> HiddenFacts:
             item["source"],
             _with_unit(item["value"], item["unit"]),
         )
-        for item in latest.values()
+        for item in episode["observations"]
     ]
     missing = [
         Fact.of(item["concept"], State(item["state"]), _NO_SOURCE) for item in episode["missing"]

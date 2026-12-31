@@ -7,7 +7,7 @@ The repository contains constructed cases only. They describe no real person and
 | Data | Content | Reader |
 |---|---|---|
 | `data/synthetic_examples/sim-042-v2.json` | Single example of the internal record from the guide. It is not part of the fixtures. | Everyone |
-| `data/synthetic_examples/intake/` | 12 episodes of 10 patient groups with observations, missing facts and states | Answer service only |
+| `data/synthetic_examples/intake/` | 12 episodes of 10 patient groups with observations, missing facts and states | Answer service, and the adapter that releases the start of a visit |
 | `data/labels/required-information.json` | Required and critical concepts of each episode | Scorer only |
 | `data/labels/escalation-cases.json` | Expected stop or continuation of each episode | Scorer only |
 | `data/labels/stress-cases.json` | Missing units and contradictory statements | Scorer only |
@@ -19,7 +19,7 @@ A language model wrote the episodes and labels on behalf of the maintainer. The 
 
 The command `python scripts/validate_fixtures.py` checks the files. After an intended change it names the new digest for the manifest.
 
-The reader column is a rule and not yet enforced. [CL-01-03](docs/planning/features/CL-01-03-visibility-and-as-of.md) adds the technical separation.
+`run-case` enforces the reader column for a strategy, which runs in its own process and cannot open these files through Python. [ADR-010](docs/adr/ADR-010-strategy-process.md) names the limits, in particular for native code and for the runs of ResearchKit.
 
 ## External sources
 

@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from clinicalreasoninglab.adapters.episode_files import EpisodeFiles
+from clinicalreasoninglab.adapters.episode_files import EpisodeFiles, read_episode
 from clinicalreasoninglab.domain.encounter.opening import Opening
 from clinicalreasoninglab.ports.episodes import (
     EpisodeSource,
@@ -103,3 +103,24 @@ def test_only_the_folder_of_the_episodes_is_read(tmp_path: Path) -> None:
     (tmp_path / "inner").mkdir()
     with pytest.raises(UnknownEpisodeError):
         EpisodeFiles(tmp_path / "inner").opening("../intake-01")
+
+
+def test_no_future_observation() -> None:
+    later = 0
+    for path in INTAKE.glob("*.json"):
+        stored = json.loads(path.read_text("utf-8"))
+        known = read_episode(INTAKE, path.stem)
+        as_of = datetime.fromisoformat(stored["as_of"])
+        for item in stored["observations"]:
+            if datetime.fromisoformat(item["available_at"]) > as_of:
+                later += 1
+                assert item not in known["observations"]
+        assert {**stored, "observations": known["observations"]} == known
+    # The value and the letter of intake-11 and the correction of intake-10 arrive later.
+    assert later == 3
+    (value,) = (
+        item
+        for item in read_episode(INTAKE, "intake-10")["observations"]
+        if item["concept"] == "c_reactive_protein"
+    )
+    assert (value["revision"], value["value"]) == (1, 48)

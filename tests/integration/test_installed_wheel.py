@@ -8,7 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INTAKE = ROOT / "data/synthetic_examples/intake"
-# Every socket of the whole process is an error here, not only those of the strategy.
+# Every socket of the calling process is an error here. The strategy has its own process, which
+# blocks the network itself.
 OFFLINE = """
 import sys
 
