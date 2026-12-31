@@ -1,6 +1,6 @@
 # ADR-004 Observations as versions with availability
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ Data sources without the time of availability need a documented assumption befor
 
 ## Origin
 
-The decision was derived from the guide of this repository. The maintainer has not confirmed it yet.
+The decision was derived from the guide of this repository. The maintainer accepted it on 31 December 2026.

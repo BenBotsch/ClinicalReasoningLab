@@ -1,6 +1,6 @@
 # ADR-006 Format and assumptions of the intake fixtures
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -28,4 +28,4 @@ The fixtures test mechanics only, so the manifest permits the use `development` 
 
 ## Origin
 
-The guide names the states and the separation of the reference. The format, the list of triggers and the required concepts were added during CL-01-01. The maintainer has not confirmed them yet.
+The guide names the states and the separation of the reference. The format, the list of triggers and the required concepts were added during CL-01-01. The maintainer accepted them on 31 December 2026.

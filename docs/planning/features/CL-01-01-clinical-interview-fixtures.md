@@ -2,7 +2,7 @@
 id: CL-01-01
 title: "Constructed clinical interview fixtures"
 epic: CL-01
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [RK-01-06]
@@ -69,3 +69,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Known limits. The separation of the readers is a rule and not enforced before CL-01-03. No clinical expert has reviewed the cases. Nothing has been measured.
 - 2026-12-31: Effect on ResearchKit. The fixtures supply the clinical use case for RK-04-01. The state `contradictory` is derived from two statements and not stored, so the projection there has to compute it. No file in ResearchKit was changed.
 - 2026-12-31: Points of the definition of done that do not apply are the CPU demo, the baseline, cancellation, the memory limit, the published result, the built package, migration, the short demo and the model card, because there is no program, model or earlier version yet.
+- 2026-12-31: The maintainer accepted ADR-004 and ADR-006 and the feature was closed.
