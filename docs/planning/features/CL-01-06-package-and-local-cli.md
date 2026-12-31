@@ -2,7 +2,7 @@
 id: CL-01-06
 title: "Installable package and local command line"
 epic: CL-01
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [CL-01-01, RK-02-06]
@@ -72,3 +72,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Effect on ResearchKit. No file was changed. An exported function that runs one case without a study would remove the dependence on inner modules.
 - 2026-12-31: Points of the definition of done that do not apply are the published result, the split, migration and the model card, because there is no measurement, model or earlier version yet. An interruption by the user is not handled, because nothing is stored.
 - 2026-12-31: The maintainer accepted ADR-007 and ADR-008.
+- 2026-12-31: The [CI run](https://github.com/BenBotsch/ClinicalReasoningLab/actions/runs/53039746743) of commit `3a18673` passed on `ubuntu-24.04` and `windows-2025`, including all 121 tests and pip-audit. The feature was closed.
