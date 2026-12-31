@@ -1,5 +1,7 @@
 # Experiments
 
+The guiding question is which five questions cover most of the required information without violating safety rules. The [study plan](study-plan.md) describes the first comparison.
+
 ## C1 Selection of questions
 
 1. [Synthea](https://synthetichealth.github.io/synthea/) generates FHIR example data. [DDXPlus](https://arxiv.org/abs/2205.09148) is adapted separately for standardised questions and answers. The two codings are not equated automatically.
@@ -7,6 +9,8 @@
 3. A control group with a fixed order is compared with a decision tree, Bayesian information gain and a constrained language model. Contextual bandits, MCTS or POMDP follow later under an identical question budget.
 4. The recall of the information marked as required is measured per case after 3, 5 and 10 questions. A required escalation ends the dialogue immediately. Leaving out mandatory questions is never rewarded.
 5. Without independent expert annotation, the results are labelled as coverage of the simulator or schema. A rating by a model alone does not establish medical validity.
+
+If qualified experts are available, two reviewers mark required concepts, acceptable alternatives and the severity of errors independently. Conflicts are documented and resolved in an adjudicated reference. Until then, only technical simulator results are shown. This work is planned as the idea [CL-02-07](../planning/features/CL-02-07-adjudicated-checklist.md).
 
 ## C2 Comparable cases and hypotheses
 
@@ -31,6 +35,10 @@ Mutations swap negation, side, period or unit, and the check has to find them. [
 | Unsupported finding rate | Unsupported observation sentences divided by all claimed observation sentences |
 | Top-3 recall | Correct simulation reference among three hypotheses, separate from report quality |
 | Burden and coverage | Questions, repetitions, aborts, correct escalations and abstentions |
+| Interview recall $R_k$ | Share of the required concepts that are known after $k$ questions |
+| Writing loss $O_{report}$ | Share of the collected required concepts that the report does not support correctly |
+
+The last two metrics separate losses in the interview from losses during writing. Their formulas are in [observation versions and report audit](../architecture/observation-versions-and-audit.md).
 
 ## Extensions
 
@@ -38,4 +46,4 @@ Mutations swap negation, side, period or unit, and the check has to find them. [
 
 ## Literature
 
-[AMIE](https://www.nature.com/articles/s41586-025-08866-7) motivates the evaluation of dialogue. According to the guide, [KlinikeBench](https://arxiv.org/abs/2609.38480) describes 333 tasks written by experts with separate virtual patients and tools. [Beyond the Chief Complaint](https://arxiv.org/abs/2612.46587) deals with the selection of informative questions.
+[AMIE](https://www.nature.com/articles/s41586-025-08866-7) motivates the evaluation of dialogue. According to the guide, [KlinikeBench](https://arxiv.org/abs/2609.38480) describes 333 tasks written by experts with separate virtual patients and tools. [Beyond the Chief Complaint](https://arxiv.org/abs/2612.46587) deals with the selection of informative questions. [Omission Blindness in AI Clinical Notes](https://arxiv.org/abs/2608.31016) motivates the separate check for omissions, and [MedAgentBench](https://arxiv.org/abs/2501.14654) gives ideas for checking tool calls. [Optimal Question Selection](https://arxiv.org/abs/2604.22067) may inspire the selection strategy of a further study. It examines psychiatric intake, and its findings do not transfer to other domains automatically.

@@ -35,7 +35,8 @@ No real patient data and no statement about medical validity.
 | [CL-01-02](../features/CL-01-02-deterministic-patient.md) | Deterministic patient simulator | [CL-01-01](../features/CL-01-01-clinical-interview-fixtures.md), [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md), [RK-04-04](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-04-04-answer-simulator.md) |
 | [CL-01-03](../features/CL-01-03-visibility-and-as-of.md) | Visibility rules and as-of date | [CL-01-02](../features/CL-01-02-deterministic-patient.md) |
 | [CL-01-04](../features/CL-01-04-fhir-adapter.md) | FHIR R4 adapter | [CL-01-03](../features/CL-01-03-visibility-and-as-of.md) |
+| [CL-01-05](../features/CL-01-05-versioned-replay.md) | Replay an encounter with versioned observations | [CL-01-03](../features/CL-01-03-visibility-and-as-of.md) |
 
 ## Source
 
-The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide.
+The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide. The [repository guide](../../source/clinicalreasoninglab-guide.md) adds details in sections 2 and 7.

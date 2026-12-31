@@ -10,6 +10,9 @@ On 31 December 2026 only the existence and the title of each paper were checked.
 | [2609.38480](https://arxiv.org/abs/2609.38480) | v2 | KlinikeBench: Evaluating Language Models Beyond Diagnostic Accuracy | unresolved | pending | open |
 | [2612.46587](https://arxiv.org/abs/2612.46587) | v1 | Beyond the Chief Complaint: Learning to Ask What Matters for Diagnosis | unresolved | pending | open |
 | [2409.10829](https://arxiv.org/abs/2409.10829) | v1 | ReXErr: Synthesizing Clinically Meaningful Errors in Diagnostic Radiology Reports | unresolved | pending | open |
+| [2608.31016](https://arxiv.org/abs/2608.31016) | v1 | LLM Judges Verify Presence, Not Absence: Omission Blindness in AI Clinical Notes and What Recovers It | unresolved | pending | open |
+| [2604.22067](https://arxiv.org/abs/2604.22067) | v2 | Optimal Question Selection from a Large Question Bank for Clinical Field Recovery in Conversational Psychiatric Intake | unresolved | pending | open |
+| [2501.14654](https://arxiv.org/abs/2501.14654) | v2 | MedAgentBench: A Realistic Virtual EHR Environment to Benchmark Medical LLM Agents | unresolved | pending | open |
 
 ## Other sources
 
@@ -18,6 +21,7 @@ The addresses answered on 31 December 2026. EUR-Lex accepted the request without
 | Source | Address |
 |---|---|
 | FHIR R4 Observation | <https://hl7.org/fhir/R4/observation.html> |
+| FHIR R4 Observation definitions | <https://www.hl7.org/fhir/R4/observation-definitions.html> |
 | DiagnosticReport | <https://hl7.org/fhir/R4/diagnosticreport.html> |
 | Synthea | <https://synthetichealth.github.io/synthea/> |
 | MedGemma | <https://developers.google.com/health-ai-developer-foundations/medgemma/model-card> |

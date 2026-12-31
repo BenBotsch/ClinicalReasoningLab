@@ -2,6 +2,73 @@
 
 ClinicalReasoningLab is a modular monolith whose reference store is separated from the model process. The shared interview mechanics come from ResearchKit. Mandatory questions, escalation and medical priorities stay here.
 
+## Boundaries
+
+The domain is independent of the interface, databases, model vendors and the network. VoiceDesk provides the pattern for extraction and rules. LexReason and this repository share the interview state, while safety rules and clinical references stay local.
+
+```mermaid
+flowchart TD
+    UI["React or CLI"] --> UC["Use cases"]
+    UC --> DOM["ClinicalReasoningLab domain"]
+    UC --> PORT["Domain ports"]
+    IMP["Adapters and strategies"] --> PORT
+    BOOT["Composition root"] --> IMP
+    BOOT --> UC
+    UC --> RK["ResearchKit contracts"]
+    RUN["Benchmark runner"] --> UC
+    RUN --> SC["Separate scorer with references"]
+```
+
+The arrows show dependencies. The runner hands immutable predictions to the scorer after completion only. The model process has no access to the hidden references.
+
+## Modules
+
+| Module | Interface | First contract test |
+|---|---|---|
+| `encounter` | `RecordPort.as_of` | Future values are hidden |
+| `patient_sim` | `PatientPort.answer` | A negation stays stable in the replay |
+| `interview_policy` | `Policy.next_question` | A safety stop comes before optimisation |
+| `report_audit` | `ReportAuditor.audit` | Omissions are counted apart from inventions |
+
+[Observation versions and report audit](observation-versions-and-audit.md) describes the domain objects behind these interfaces.
+
+## Target layout
+
+Names of packages and interfaces are planning decisions. A folder is created by the feature that fills it.
+
+```text
+ClinicalReasoningLab/
+  apps/{cli/,api/,web/}
+  src/clinicalreasoninglab/
+    domain/{encounter/,patient_sim/,interview_policy/,report_audit/}
+    application/{run_case.py,compare.py,export_report.py}
+    ports/
+    adapters/{synthea_fhir/,ddxplus/,local_llm/,terminology/}
+    bootstrap/
+  protocols/clinical.intake/v1/{protocol.yaml,metrics.yaml,splits.json}
+  data/{manifests/,synthetic_examples/}
+  research/{papers/,hypotheses/,ablations/,findings/}
+  tests/{unit/,contracts/,integration/,regression/,e2e/}
+  reports/{figures/,tables/,limitations.md}
+  docs/{architecture/,adr/,examples/,planning/}
+  .github/workflows/{ci.yml,benchmark.yml,release.yml}
+  pyproject.toml, uv.lock, MODEL_CARD.md
+```
+
+The [coverage table](../planning/guide-coverage.md) lists where this layout differs from the guide and from older features.
+
+## Interface
+
+The left column shows the dialogue, the middle shows available observations only, and the right column shows the draft with its sources. The gold view opens after completion only.
+
+## Use of ResearchKit
+
+The first packages are `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for interview, evidence and uncertainty are optional. This repository keeps its own lockfile and installs published wheels instead of relative paths. Until a package is released, its contract is tested with local test doubles.
+
+Shared interfaces are protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from arbitrary user text. A change to a shared package is tested with a mini run in each affected consumer before its release. The [uv workspace](https://docs.astral.sh/uv/concepts/workspaces/) covers the central packages only.
+
+ResearchKit maintains the rules for [design patterns](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/overview.md), [contracts and interfaces](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md), [adaptive interviews](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/adaptive-interviews.md) and [operations and security](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/operations-and-security.md).
+
 ## Internal record and FHIR
 
 [sim-042-v2.json](../../data/synthetic_examples/sim-042-v2.json) shows the internal record. It is not a complete FHIR resource. An adapter maps measurements to [Observation](https://hl7.org/fhir/R4/observation.html), groups of findings to [DiagnosticReport](https://hl7.org/fhir/R4/diagnosticreport.html), answers to QuestionnaireResponse and origin to Provenance. LOINC is used for suitable measurement codes, UCUM for units, DICOM for images and ICD-10-GM for documented diagnoses. SNOMED CT and UMLS depend on their terms of use. OMOP is examined as a separate output layer for research networks.

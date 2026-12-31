@@ -14,6 +14,7 @@ Provide virtual patients whose hidden facts are frozen and strictly separated fr
 | [CL-01-02](features/CL-01-02-deterministic-patient.md) | Deterministic patient simulator | planned | p1 | CL-01-01, RK-02-06, RK-04-04 |
 | [CL-01-03](features/CL-01-03-visibility-and-as-of.md) | Visibility rules and as-of date | planned | p1 | CL-01-02 |
 | [CL-01-04](features/CL-01-04-fhir-adapter.md) | FHIR R4 adapter | planned | p1 | CL-01-03 |
+| [CL-01-05](features/CL-01-05-versioned-replay.md) | Replay an encounter with versioned observations | planned | p1 | CL-01-03 |
 
 ## [CL-02](epics/CL-02-question-policies.md) Question policies and escalation
 
@@ -24,8 +25,10 @@ Find out which follow-up question avoids the most omissions.
 | [CL-02-01](features/CL-02-01-escalation-rules.md) | Escalation before any optimisation | planned | p1 | CL-01-03 |
 | [CL-02-02](features/CL-02-02-fixed-and-tree.md) | Fixed questionnaire and decision tree | planned | p1 | CL-02-01 |
 | [CL-02-03](features/CL-02-03-adaptive-policies.md) | Bayesian information gain and constrained language model | planned | p1 | CL-02-02 |
-| [CL-02-04](features/CL-02-04-omission-report.md) | Omission report after 3, 5 and 10 questions | planned | p1 | CL-02-03 |
+| [CL-02-04](features/CL-02-04-omission-report.md) | Omission report after 3, 5 and 10 questions | planned | p1 | CL-02-03, CL-02-06 |
 | [CL-02-05](features/CL-02-05-two-interviews-demo.md) | Demo with two interviews with one hidden profile | planned | p1 | CL-02-04 |
+| [CL-02-06](features/CL-02-06-intake-protocol.md) | Frozen protocol for the clinical intake pilot | planned | p1 | CL-01-03 |
+| [CL-02-07](features/CL-02-07-adjudicated-checklist.md) | Independent annotation of the reference checklist | idea | p2 | CL-01-01 |
 
 ## [CL-03](epics/CL-03-hypotheses-and-report.md) Hypotheses and report check
 
@@ -37,6 +40,7 @@ Draft a report in which each sentence can be traced to an observation, a source 
 | [CL-03-02](features/CL-03-02-hypothesis-baselines.md) | Hypothesis baselines and small language models | planned | p2 | CL-03-01 |
 | [CL-03-03](features/CL-03-03-report-draft.md) | Report draft with sentence-level sources | planned | p2 | CL-03-02 |
 | [CL-03-04](features/CL-03-04-mutation-suite.md) | Mutation suite for report errors | planned | p2 | CL-03-03 |
+| [CL-03-05](features/CL-03-05-two-way-report-audit.md) | Two-way audit for omissions and unsupported statements | planned | p2 | CL-03-03 |
 
 ## [CL-04](epics/CL-04-signal-or-image.md) Optional signal or image track
 

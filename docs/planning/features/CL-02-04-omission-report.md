@@ -5,7 +5,7 @@ epic: CL-02
 status: planned
 priority: p1
 owner: unassigned
-depends_on: [CL-02-03]
+depends_on: [CL-02-03, CL-02-06]
 created_at: 2026-12-31
 updated_at: 2026-12-31
 ---
@@ -46,6 +46,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## Depends on
 
 - [CL-02-03](CL-02-03-adaptive-policies.md) Bayesian information gain and constrained language model
+- [CL-02-06](CL-02-06-intake-protocol.md) Frozen protocol for the clinical intake pilot
 
 ## Source
 
@@ -54,3 +55,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: CL-02-06 added as a dependency, because the guide requires a frozen protocol before the first result.

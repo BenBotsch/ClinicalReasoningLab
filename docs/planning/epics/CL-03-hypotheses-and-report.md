@@ -34,7 +34,8 @@ Similarity is not a probability of diagnosis.
 | [CL-03-02](../features/CL-03-02-hypothesis-baselines.md) | Hypothesis baselines and small language models | [CL-03-01](../features/CL-03-01-case-similarity.md) |
 | [CL-03-03](../features/CL-03-03-report-draft.md) | Report draft with sentence-level sources | [CL-03-02](../features/CL-03-02-hypothesis-baselines.md) |
 | [CL-03-04](../features/CL-03-04-mutation-suite.md) | Mutation suite for report errors | [CL-03-03](../features/CL-03-03-report-draft.md) |
+| [CL-03-05](../features/CL-03-05-two-way-report-audit.md) | Two-way audit for omissions and unsupported statements | [CL-03-03](../features/CL-03-03-report-draft.md) |
 
 ## Source
 
-The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide.
+The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide. The [repository guide](../../source/clinicalreasoninglab-guide.md) adds details in sections 2 and 7.

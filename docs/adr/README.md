@@ -7,3 +7,5 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-001](ADR-001-isolated-reference.md) | Reference labels outside the model process | proposed |
 | [ADR-002](ADR-002-as-of-visibility.md) | Visibility by as-of date | proposed |
 | [ADR-003](ADR-003-synthetic-public-data.md) | Constructed and generated data in public | proposed |
+| [ADR-004](ADR-004-observation-versions.md) | Observations as versions with availability | proposed |
+| [ADR-005](ADR-005-separate-omission-audit.md) | Omissions counted apart from unsupported statements | proposed |
