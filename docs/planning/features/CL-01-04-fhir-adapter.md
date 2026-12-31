@@ -48,7 +48,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Expected artifacts
 
-- `src/clinicalreasoninglab/adapters/fhir.py`
+- `src/clinicalreasoninglab/adapters/synthea_fhir/`
 - `src/clinicalreasoninglab/adapters/terminology/`
 
 ## Depends on
@@ -63,3 +63,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Terminology adapter, ICD-10-GM and the decision on OMOP added from the repository guide.
+- 2026-12-31: Path of the artifact changed with CL-01-06, see [ADR-008](../../adr/ADR-008-package-layout.md). The scope is unchanged.

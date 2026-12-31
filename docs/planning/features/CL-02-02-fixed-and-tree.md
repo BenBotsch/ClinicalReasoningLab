@@ -40,7 +40,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Expected artifacts
 
-- `plugins/baseline/`
+- `src/clinicalreasoninglab/domain/interview_policy/`
 
 ## Depends on
 
@@ -53,3 +53,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Path of the artifact changed with CL-01-06, see [ADR-008](../../adr/ADR-008-package-layout.md). The scope is unchanged.

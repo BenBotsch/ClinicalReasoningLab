@@ -45,7 +45,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Expected artifacts
 
-- `src/clinicalreasoninglab/application/report.py`
+- `src/clinicalreasoninglab/application/export_report.py`
 
 ## Depends on
 
@@ -59,3 +59,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Version and scope of guidelines added from the repository guide.
+- 2026-12-31: Path of the artifact changed with CL-01-06, see [ADR-008](../../adr/ADR-008-package-layout.md). The scope is unchanged.

@@ -44,7 +44,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Expected artifacts
 
-- `src/clinicalreasoninglab/domain/similarity.py`
+- `src/clinicalreasoninglab/domain/similarity/`
 
 ## Depends on
 
@@ -58,3 +58,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Contrastive learning added as a later candidate from the repository guide.
+- 2026-12-31: Path of the artifact changed with CL-01-06, see [ADR-008](../../adr/ADR-008-package-layout.md). The scope is unchanged.

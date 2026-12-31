@@ -8,8 +8,13 @@
 4. Run the checks.
 
 ```sh
-python scripts/validate_planning.py
-python -m unittest discover -s tests
+uv sync --frozen
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen mypy
+uv run --frozen pytest
+uv run --frozen python scripts/validate_planning.py
+uv run --frozen python scripts/validate_fixtures.py
 ```
 
-The checks need Python 3.12 and no further packages. CI runs them on Ubuntu. Windows joins with the first package.
+The checks need [uv](https://docs.astral.sh/uv/) and access to GitHub for the first installation. One test builds the wheel and installs it into an empty environment. CI runs all checks on Ubuntu and Windows with Python 3.12.

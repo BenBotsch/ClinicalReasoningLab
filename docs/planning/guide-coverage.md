@@ -33,7 +33,7 @@ This table shows where each section of the [repository guide](../source/clinical
 | Question policies in CL-02 | The epic table names three | Experiment C1 and the features cover four |
 | Backlog folder | `docs/backlog/` | `docs/planning/` |
 | Constructed cases | `data/fixtures/` | `data/synthetic_examples/`, as in [AGENTS.md](../../AGENTS.md) |
-| Module paths | Folders per module, such as `domain/interview_policy/` | Older features name single files such as `domain/escalation.py` and the folder `plugins/`. [CL-01-06](features/CL-01-06-package-and-local-cli.md) has to settle this when it creates `src/` |
+| Module paths | Folders per module, such as `domain/interview_policy/` | The same. [ADR-008](../adr/ADR-008-package-layout.md) adds the folder `domain/similarity/`, and the older features now use these paths instead of `plugins/` |
 | Issue labels | `type:feature`, `scope:clinicalreasoninglab`, `priority:high` | Feature files carry epic, status and priority. The labels are not used, because planning happens in files |
 | Benchmark and release workflows | `benchmark.yml` and `release.yml` | Shown in the target layout, but no feature plans them yet |
 | HTTP API of the lab | `apps/api/` | Shown in the target layout, but no feature plans it yet |

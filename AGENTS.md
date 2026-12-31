@@ -28,7 +28,8 @@ A folder is created by the feature that fills it.
 
 | Content | Place |
 |---|---|
-| Application code | `src/`, created by CL-01 |
+| Application code | `src/`, layers in [ADR-008](docs/adr/ADR-008-package-layout.md) |
+| Command line | `apps/cli/` |
 | Frozen protocols | `protocols/<task>/v1/` |
 | Data manifests and constructed cases | `data/` |
 | Research notes and findings | `research/` |
@@ -44,8 +45,13 @@ Code, documentation and commit messages are in English. Prose uses complete sent
 ## Checks before each commit
 
 ```sh
-python scripts/validate_planning.py
-python -m unittest discover -s tests
+uv sync --frozen
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen mypy
+uv run --frozen pytest
+uv run --frozen python scripts/validate_planning.py
+uv run --frozen python scripts/validate_fixtures.py
 ```
 
 Also run `git status` and `git diff --check` and read the complete diff.

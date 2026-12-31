@@ -2,7 +2,7 @@
 id: CL-01-06
 title: "Installable package and local command line"
 epic: CL-01
-status: planned
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [CL-01-01, RK-02-06]

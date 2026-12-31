@@ -40,7 +40,7 @@ Names of packages and interfaces are planning decisions. A folder is created by 
 ClinicalReasoningLab/
   apps/{cli/,api/,web/}
   src/clinicalreasoninglab/
-    domain/{encounter/,patient_sim/,interview_policy/,report_audit/}
+    domain/{encounter/,patient_sim/,interview_policy/,report_audit/,similarity/}
     application/{run_case.py,compare.py,export_report.py}
     ports/
     adapters/{synthea_fhir/,ddxplus/,local_llm/,terminology/}
@@ -51,11 +51,23 @@ ClinicalReasoningLab/
   tests/{unit/,contracts/,integration/,regression/,e2e/}
   reports/{figures/,tables/,limitations.md}
   docs/{architecture/,adr/,examples/,planning/}
-  .github/workflows/{ci.yml,benchmark.yml,release.yml}
+  .github/workflows/{checks.yml,benchmark.yml,release.yml}
   pyproject.toml, uv.lock, MODEL_CARD.md
 ```
 
 The [coverage table](../planning/guide-coverage.md) lists where this layout differs from the guide and from older features.
+
+## Current state
+
+The package contains the start of a visit, three ports, the use cases `run_case` and `compare`, and the command line. [ADR-008](../adr/ADR-008-package-layout.md) names the permitted imports of each layer, and `tests/unit/test_import_boundary.py` checks them.
+
+| Port | Implementation | Contract tests |
+|---|---|---|
+| `EpisodeSource` | JSON files | `tests/contracts/test_episode_source.py` |
+| `CaseRunner` | Runner of ResearchKit | `tests/contracts/test_case_runner.py` |
+| `RunComparer` | Comparison of ResearchKit | `tests/contracts/test_run_comparer.py` |
+
+`run_case` gives a strategy only the reason, the language and the as-of date. The only strategy asks no question. The simulator, the as-of filter, the escalation rules and the question policies follow with their own features.
 
 ## Interface
 
@@ -63,7 +75,7 @@ The left column shows the dialogue, the middle shows available observations only
 
 ## Use of ResearchKit
 
-The first packages are `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for interview, evidence and uncertainty are optional. This repository keeps its own lockfile and installs published wheels instead of relative paths. Until a package is released, its contract is tested with local test doubles. The same interface tests then run against the test double and the released implementation.
+The first packages are `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for interview, evidence and uncertainty are optional. This repository keeps its own lockfile and installs published wheels instead of relative paths. Until the wheels are published, they are built from one commit ([ADR-007](../adr/ADR-007-researchkit-commit.md)). Until a package is released, its contract is tested with local test doubles. The same interface tests then run against the test double and the released implementation.
 
 Shared interfaces are protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from arbitrary user text. A change to a shared package is tested with a mini run in each affected consumer before its release. The [uv workspace](https://docs.astral.sh/uv/concepts/workspaces/) covers the central packages only.
 

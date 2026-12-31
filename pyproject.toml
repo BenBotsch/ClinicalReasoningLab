@@ -1,0 +1,64 @@
+[project]
+name = "clinicalreasoninglab"
+version = "0.1.0.dev0"
+description = "Simulated clinical interviews with auditable evidence"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "bb-research-bench==0.2.0.dev0",
+    "bb-research-contracts==0.2.0.dev0",
+]
+
+[project.scripts]
+clinicalreasoninglab = "clinicalreasoninglab_cli.main:main"
+
+[project.urls]
+Repository = "https://github.com/BenBotsch/ClinicalReasoningLab"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clinicalreasoninglab", "apps/cli/clinicalreasoninglab_cli"]
+
+[dependency-groups]
+dev = [
+    "bb-research-testkit==0.1.0.dev0",
+    "mypy",
+    "pytest",
+    "ruff",
+]
+
+# One commit for all packages. The entries are removed once the packages are on PyPI (ADR-007).
+[tool.uv.sources]
+bb-research-bench = { git = "https://github.com/BenBotsch/ResearchKit", rev = "03fd9ef3f23b1a433a46b0edb95c9024e8cbba84", subdirectory = "packages/bench" }
+bb-research-contracts = { git = "https://github.com/BenBotsch/ResearchKit", rev = "03fd9ef3f23b1a433a46b0edb95c9024e8cbba84", subdirectory = "packages/contracts" }
+bb-research-testkit = { git = "https://github.com/BenBotsch/ResearchKit", rev = "03fd9ef3f23b1a433a46b0edb95c9024e8cbba84", subdirectory = "packages/testkit" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "apps/cli"]
+# The code blocks in docs/source are unchanged excerpts of the guide.
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PL", "RUF", "D"]
+ignore = ["D100", "D104", "D105", "D107", "PLR2004"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+strict = true
+files = ["src", "apps/cli", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]

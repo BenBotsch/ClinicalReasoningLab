@@ -11,6 +11,7 @@ import re
 import sys
 from datetime import datetime
 from hashlib import sha256
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -168,7 +169,7 @@ def _check_episode(data: Any, stem: str) -> None:
         )
         times = [_time(item["available_at"]) for item in items]
         _require(
-            all(a < b for a, b in zip(times, times[1:], strict=False)),
+            all(a < b for a, b in pairwise(times)),
             f"{id_}: a correction is not later than the version before",
         )
     missing = [_check_missing(item) for item in data["missing"]]
