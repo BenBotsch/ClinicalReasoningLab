@@ -1,6 +1,6 @@
 # ADR-008 Layers and module paths of the package
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -23,4 +23,4 @@ A test reads the imports of each file. It does not see an import through `__impo
 
 ## Origin
 
-The layers come from the repository guide. The list of permitted imports, the command line in the same wheel and the paths of the older features are new. The maintainer has not confirmed them yet.
+The layers come from the repository guide. The list of permitted imports, the command line in the same wheel and the paths of the older features are new. The maintainer accepted them on 31 December 2026.

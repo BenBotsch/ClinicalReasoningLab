@@ -1,6 +1,6 @@
 # ADR-007 ResearchKit from a pinned commit
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -24,4 +24,4 @@ A fresh clone always gets the same code. The installation needs access to GitHub
 
 ## Origin
 
-LexReason uses the same approach. The decision for this repository is new, and the maintainer has not confirmed it yet.
+LexReason uses the same approach. The decision for this repository is new. The maintainer accepted it on 31 December 2026.

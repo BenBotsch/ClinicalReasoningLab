@@ -71,3 +71,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Known limits. The only strategy asks no question, and no escalation rule is evaluated. `compare` was tested with a small arithmetic dataset of ResearchKit, because this repository has no scored run. The strategy runs in a process that could open the episodes and the labels, which CL-01-03 has to prevent. Python 3.13 is permitted and was not tested. Nothing has been measured.
 - 2026-12-31: Effect on ResearchKit. No file was changed. An exported function that runs one case without a study would remove the dependence on inner modules.
 - 2026-12-31: Points of the definition of done that do not apply are the published result, the split, migration and the model card, because there is no measurement, model or earlier version yet. An interruption by the user is not handled, because nothing is stored.
+- 2026-12-31: The maintainer accepted ADR-007 and ADR-008.
