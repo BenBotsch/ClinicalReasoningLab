@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "ClinicalReasoningLab"
+abstract: "Simulated clinical interviews with auditable evidence, longitudinal patient records and independently scored report drafts."
+type: software
+authors:
+  - family-names: Botsch
+    given-names: Benny
+repository-code: "https://github.com/BenBotsch/ClinicalReasoningLab"
+license: MIT

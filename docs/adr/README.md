@@ -1,0 +1,9 @@
+# Decisions
+
+A decision is `proposed` until the maintainer accepts it. An accepted decision is replaced by a new record and never rewritten.
+
+| Record | Title | Status |
+|---|---|---|
+| [ADR-001](ADR-001-isolated-reference.md) | Reference labels outside the model process | proposed |
+| [ADR-002](ADR-002-as-of-visibility.md) | Visibility by as-of date | proposed |
+| [ADR-003](ADR-003-synthetic-public-data.md) | Constructed and generated data in public | proposed |

@@ -1,0 +1,56 @@
+---
+id: CL-02-04
+title: "Omission report after 3, 5 and 10 questions"
+epic: CL-02
+status: planned
+priority: p1
+owner: unassigned
+depends_on: [CL-02-03]
+created_at: 2026-12-31
+updated_at: 2026-12-31
+---
+
+# CL-02-04 Omission report after 3, 5 and 10 questions
+
+Epic [CL-02](../epics/CL-02-question-policies.md) Question policies and escalation
+
+## Goal
+
+Publish experiment C1 with its limits.
+
+## Scope
+
+- Recall of required evidence, critical omission rate, burden and coverage
+- Bootstrap over patients
+
+## Not in scope
+
+The limits of the epic apply.
+
+## Acceptance
+
+- [ ] Without independent annotation the result is labelled as simulator coverage
+- [ ] Aborts and correct escalations are separate columns
+
+The [definition of done](../definition-of-done.md) applies as well.
+
+## Tests
+
+- `metric_denominators`
+- `patient_bootstrap`
+
+## Expected artifacts
+
+- `reports/question-policies.md`
+
+## Depends on
+
+- [CL-02-03](CL-02-03-adaptive-policies.md) Bayesian information gain and constrained language model
+
+## Source
+
+[Chapter 6](../../source/06-clinicalreasoninglab.md) of the guide.
+
+## History
+
+- 2026-12-31: Created from the guide. No implementation and no measurement yet.
