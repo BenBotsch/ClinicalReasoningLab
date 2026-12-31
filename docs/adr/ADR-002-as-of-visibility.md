@@ -1,6 +1,6 @@
 # ADR-002 Visibility by as-of date
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ A later test result never changes an earlier report.
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 31 December 2026.

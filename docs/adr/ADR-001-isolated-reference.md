@@ -1,6 +1,6 @@
 # ADR-001 Reference labels outside the model process
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ The scorer runs after the submission of the predictions. A test has to prove tha
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 31 December 2026.

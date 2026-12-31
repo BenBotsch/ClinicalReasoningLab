@@ -1,6 +1,6 @@
 # ADR-009 Simulated patient and wording of its answers
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -32,4 +32,4 @@ The facts stay in the memory of the process. A strategy in the same process coul
 
 ## Origin
 
-The guide demands frozen facts and a model that varies the wording only. All other choices were made during CL-01-02 and need the confirmation of the maintainer.
+The guide demands frozen facts and a model that varies the wording only. All other choices were made during CL-01-02. The maintainer accepted them on 31 December 2026.
