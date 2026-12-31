@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ClinicalReasoningLab. The feature files contain scope, acceptance criteria and tests. No feature is ready. The first one, [CL-01-01](features/CL-01-01-clinical-interview-fixtures.md), waits for [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) in ResearchKit.
+This file lists all features of ClinicalReasoningLab. The feature files contain scope, acceptance criteria and tests. The next feature is [CL-01-01](features/CL-01-01-clinical-interview-fixtures.md). It is ready, because [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) in ResearchKit is done.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/roadmap.md) shows the order across all repositories.
 
@@ -10,7 +10,7 @@ Provide virtual patients whose hidden facts are frozen and strictly separated fr
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [CL-01-01](features/CL-01-01-clinical-interview-fixtures.md) | Constructed clinical interview fixtures | planned | p1 | RK-01-06 |
+| [CL-01-01](features/CL-01-01-clinical-interview-fixtures.md) | Constructed clinical interview fixtures | ready | p1 | RK-01-06 |
 | [CL-01-02](features/CL-01-02-deterministic-patient.md) | Deterministic patient simulator | planned | p1 | CL-01-01, RK-02-06, RK-04-04 |
 | [CL-01-03](features/CL-01-03-visibility-and-as-of.md) | Visibility rules and as-of date | planned | p1 | CL-01-02 |
 | [CL-01-04](features/CL-01-04-fhir-adapter.md) | FHIR R4 adapter | planned | p1 | CL-01-03 |

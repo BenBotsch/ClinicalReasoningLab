@@ -2,7 +2,7 @@
 id: CL-01-01
 title: "Constructed clinical interview fixtures"
 epic: CL-01
-status: planned
+status: ready
 priority: p1
 owner: unassigned
 depends_on: [RK-01-06]
@@ -57,3 +57,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Set to ready, because RK-01-06 is done in ResearchKit.
