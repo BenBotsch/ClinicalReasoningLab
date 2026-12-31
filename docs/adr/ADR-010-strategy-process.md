@@ -1,6 +1,6 @@
 # ADR-010 Own process for a strategy and one place for the as-of date
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -31,4 +31,4 @@ Each case starts a new interpreter. There is no time limit yet, so a strategy th
 
 ## Origin
 
-The guide demands a separate store and a test for it. The means were chosen during CL-01-03 and need the confirmation of the maintainer.
+The guide demands a separate store and a test for it. The means were chosen during CL-01-03. The maintainer accepted them on 31 December 2026.

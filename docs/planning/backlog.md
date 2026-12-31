@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ClinicalReasoningLab. The feature files contain scope, acceptance criteria and tests. [CL-01-03](features/CL-01-03-visibility-and-as-of.md) waits for the review of the maintainer. The features that depend on it can start afterwards.
+This file lists all features of ClinicalReasoningLab. The feature files contain scope, acceptance criteria and tests. The next feature is [CL-02-01](features/CL-02-01-escalation-rules.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/roadmap.md) shows the order across all repositories.
 
@@ -12,7 +12,7 @@ Provide virtual patients whose hidden facts are frozen and strictly separated fr
 |---|---|---|---|---|
 | [CL-01-01](features/CL-01-01-clinical-interview-fixtures.md) | Constructed clinical interview fixtures | done | p1 | RK-01-06 |
 | [CL-01-02](features/CL-01-02-deterministic-patient.md) | Deterministic patient simulator | done | p1 | CL-01-01, CL-01-06, RK-02-06, RK-04-04 |
-| [CL-01-03](features/CL-01-03-visibility-and-as-of.md) | Visibility rules and as-of date | review | p1 | CL-01-02 |
+| [CL-01-03](features/CL-01-03-visibility-and-as-of.md) | Visibility rules and as-of date | done | p1 | CL-01-02 |
 | [CL-01-04](features/CL-01-04-fhir-adapter.md) | FHIR R4 adapter | planned | p1 | CL-01-03 |
 | [CL-01-05](features/CL-01-05-versioned-replay.md) | Replay an encounter with versioned observations | planned | p1 | CL-01-03 |
 | [CL-01-06](features/CL-01-06-package-and-local-cli.md) | Installable package and local command line | done | p1 | CL-01-01, RK-02-06 |
